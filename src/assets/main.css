@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-green: #52796f;
+  --color-green-dark: #41615a;
+  --color-brown: #8b6f47;
+  --color-sage: #cadbc8;
+  --color-cream: #fff8e7;
+  --color-ink: #2f3e39;
+
+  --font-sans: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* breakpoint yang dipakai desain */
+  --breakpoint-xs: 560px;
+  --breakpoint-sm: 700px;
+  --breakpoint-md: 900px;
+  --breakpoint-lg: 960px;
+  --breakpoint-xl: 1024px;
+  --breakpoint-2xl: 1180px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-cream);
+    color: var(--color-green);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  ul {
+    margin: 0;
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+}
+
+/* Container halaman */
+.wrap {
+  width: min(1600px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+@media (max-width: 900px) {
+  .wrap {
+    width: min(1600px, calc(100% - 40px));
+  }
+}
+
+@media (max-width: 560px) {
+  .wrap {
+    width: calc(100% - 28px);
+  }
+}
+
+/* Transisi menu mobile */
+.drop-enter-active,
+.drop-leave-active {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.drop-enter-from,
+.drop-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
